@@ -1,0 +1,237 @@
+============================================================
+  SPACE ROVER V2 — Build & Run Reference
+  ROS 2 Jazzy + Gazebo Ionic | Ubuntu 24.04 VMware
+============================================================
+
+============================================================
+  STEP 0 — ONE-TIME SETUP (run once, then restart terminal)
+============================================================
+
+echo 'export LD_LIBRARY_PATH=$(echo $LD_LIBRARY_PATH | tr ":" "\n" | grep -v "/snap/" | tr "\n" ":" | sed "s/:$//")' >> ~/.bashrc
+source ~/.bashrc
+
+
+============================================================
+  STEP 1 — BUILD  (run after any source code change)
+============================================================
+
+cd "$HOME/Downloads/MAR Project/robot-v2/ros2_ws"
+colcon build --symlink-install --packages-select space_rover_v2
+source install/setup.bash
+
+# Source in every new terminal:
+source "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/setup.bash"
+
+
+
+============================================================
+  FEATURE 1 — Manual drive + live mapping
+============================================================
+
+  slam_toolbox builds the map while you drive manually.
+  Map is auto-saved to ~/mars_map_auto every 10 s.
+
+[Terminal 1 — starts Gazebo + SLAM + auto map saver]
+cd "$HOME/Downloads/MAR Project/robot-v2/ros2_ws"
+source install/setup.bash
+ros2 launch space_rover_v2 slam.launch.py
+
+[Terminal 2 — open Gazebo window]
+  Run within a few seconds of Terminal 1. Press F in Gazebo to fit world in view.
+gz sim -g
+
+[Terminal 3 — drive the rover]
+
+  PRIMARY driver (WASD + arrow keys):
+  ros2 run space_rover_v2 mars_teleop.py
+
+  FALLBACK driver (if mars_teleop.py doesn't start — uses teleop_twist_keyboard):
+  source "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/setup.bash"
+  ros2 run teleop_twist_keyboard teleop_twist_keyboard
+  
+
+[Terminal 4 — watch map in RViz  (optional)]
+source "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/setup.bash"
+rviz2 -d "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/rviz/slam.rviz"
+
+  White = free space   Black = obstacle   Grey = not yet mapped
+
+  -- Or launch with RViz included --
+  ros2 launch space_rover_v2 slam.launch.py use_rviz:=true
+
+---- Save map manually ----
+
+  # Force immediate save (auto_map_saver service):
+  ros2 service call /auto_map_saver/save_now std_srvs/srv/Trigger {}
+
+  # slam_toolbox save (renames output):
+  ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap \
+      "{name: {data: '$HOME/mars_map'}}"
+  # Produces: ~/mars_map.yaml  +  ~/mars_map.pgm
+
+  # nav2 map_saver_cli:
+  ros2 run nav2_map_server map_saver_cli -f ~/mars_map \
+      --ros-args -p map_subscribe_transient_local:=true -p save_map_timeout:=10.0
+
+  Auto-saved every 10 s to: ~/mars_map_auto.yaml  +  ~/mars_map_auto.pgm
+
+---- Delete saved map ----
+
+  # Delete auto-saved map (clears ~/mars_map_auto.*):
+  rm -f ~/mars_map_auto.yaml ~/mars_map_auto.pgm
+
+  # Delete manually saved map (clears ~/mars_map.*):
+  rm -f ~/mars_map.yaml ~/mars_map.pgm
+
+  # Delete all saved maps at once:
+  rm -f ~/mars_map_auto.yaml ~/mars_map_auto.pgm ~/mars_map.yaml ~/mars_map.pgm
+
+  NOTE: The map is only in memory while the launch is running.
+  Deleting the files does NOT affect the current session — slam_toolbox
+  keeps building in RAM.  Delete before the next launch to start fresh.
+
+
+
+============================================================
+  FEATURE 2 — Bug-2 auto-navigate + live mapping
+============================================================
+
+  Bug-2 algorithm drives the rover to a goal autonomously.
+  No pre-built map needed — pure lidar + odometry reactive navigation.
+  Uses the exact same SLAM pipeline as Feature 1 (includes slam.launch.py).
+  Map is auto-saved to ~/mars_map_auto every 10 s.
+
+  World boundaries: crater walls at x = ±6 m, y = ±6 m (robot spawns at 0,0).
+  Keep goal inside ±5.5 m to avoid getting trapped against a wall.
+
+  How Bug-2 works:
+    goal_seek   → drives straight toward goal; enters wall_follow when blocked
+    wall_follow → follows right wall at 0.35–0.80 m until front clears (>1.2 m)
+    escape      → reverses + spins if stuck for 8 consecutive scans
+
+[Terminal 1 — starts Gazebo + SLAM + Bug-2 navigator]
+cd "$HOME/Downloads/MAR Project/robot-v2/ros2_ws"
+source install/setup.bash
+ros2 launch space_rover_v2 bug2_slam.launch.py
+
+  Default goal: (-3.5, 4.0).
+  Robot starts moving at t = 20 s (Gazebo + SLAM initialise first).
+
+  Watch Terminal 1 for:
+    "[slam_toolbox] configured — activating now"  — SLAM is live (~10 s)
+    "Bug-2 navigator ready — goal=(-3.50, 4.00)"  — Bug-2 started (~20 s)
+    "switch → wall_follow"    — obstacle encountered, going around it
+    "switch → goal_seek"      — path clear, heading to goal again
+    "GOAL REACHED"            — rover stops
+
+[Terminal 2 — open Gazebo window]
+  Run this WITHIN 5 SECONDS of Terminal 1 so the camera starts near the robot.
+  If opened late (after t=20 s), the rover may have moved — press F in Gazebo
+  to fit world in view, or right-click "space_rover_v2" in the scene tree → Move to.
+gz sim -g
+
+[Terminal 3 — RViz (optional)]
+source "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/setup.bash"
+rviz2 -d "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/rviz/slam.rviz"
+
+  -- Or launch with RViz included --
+  ros2 launch space_rover_v2 bug2_slam.launch.py use_rviz:=true
+
+  NOTE: Always close and reopen RViz when restarting Terminal 1 (stale TF buffer).
+
+---- Change destination coordinates ----
+
+  AT LAUNCH — pass as arguments:
+  ros2 launch space_rover_v2 bug2_slam.launch.py goal_x:=4.0 goal_y:=-3.0
+  ros2 launch space_rover_v2 bug2_slam.launch.py goal_x:=5.0 goal_y:=1.0
+
+  WHILE RUNNING — set parameter in a new terminal (takes effect within ~100 ms):
+  source "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/setup.bash"
+  ros2 param set /bug2_navigator goal_x 4.0
+  ros2 param set /bug2_navigator goal_y -3.0
+
+  What happens when goal changes mid-run:
+    • If in goal_seek state:   rover immediately turns toward the new goal.
+    • If in wall_follow state: continues following the wall until front clears
+                               (front obstacle > 1.2 m), then turns to new goal.
+    • Terminal 1 will print:  "Goal updated → (4.00, -3.00)"
+
+---- Change rover speed ----
+
+  AT LAUNCH:
+  ros2 launch space_rover_v2 bug2_slam.launch.py max_v:=0.6   # faster
+  ros2 launch space_rover_v2 bug2_slam.launch.py max_v:=0.25  # slower
+
+  WHILE RUNNING — new terminal:
+  source "$HOME/Downloads/MAR Project/robot-v2/ros2_ws/install/setup.bash"
+  ros2 param set /bug2_navigator max_v 0.6    # forward speed (m/s), default 0.45
+  ros2 param set /bug2_navigator max_w 1.5    # turn speed (rad/s), default 1.2
+
+  All tunable parameters:
+    max_v       forward speed in goal_seek (m/s)         default: 0.45
+    max_w       angular speed scale (rad/s)              default: 1.2
+    goal_x      goal X coordinate (m)                   default: -3.5
+    goal_y      goal Y coordinate (m)                   default: 4.0
+    front_obs   obstacle detection range (m)             default: 0.65
+    wall_min    wall-follow minimum distance (m)         default: 0.35
+    wall_max    wall-follow maximum distance (m)         default: 0.80
+    goal_tol    goal success radius (m)                  default: 0.35
+
+  List all current values:
+  ros2 param list /bug2_navigator
+  ros2 param get  /bug2_navigator max_v
+
+
+
+============================================================
+  QUICK REFERENCE
+============================================================
+
+  Build:       colcon build --symlink-install --packages-select space_rover_v2
+  Source:      source install/setup.bash
+  Gazebo GUI:  gz sim -g   (always open in a separate terminal)
+
+  ── Feature 1: Manual drive + map ──────────────────────────────────────────
+  ros2 launch space_rover_v2 slam.launch.py
+  ros2 run space_rover_v2 mars_teleop.py            # WASD (primary)
+  ros2 run teleop_twist_keyboard teleop_twist_keyboard  # uio/jkl/nm, (fallback)
+
+  ── Feature 2: Bug-2 auto-navigate + map ────────────────────────────────────
+  ros2 launch space_rover_v2 bug2_slam.launch.py                          # default goal (-3.5, 4.0)
+  ros2 launch space_rover_v2 bug2_slam.launch.py goal_x:=4.0 goal_y:=-3.0  # custom goal at launch
+  ros2 param set /bug2_navigator goal_x 4.0        # change goal while running
+  ros2 param set /bug2_navigator max_v  0.6        # change speed while running
+
+  ── Map saving ─────────────────────────────────────────────────────────────
+  Force save:      ros2 service call /auto_map_saver/save_now std_srvs/srv/Trigger {}
+  slam_toolbox:    ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "{name: {data: '$HOME/mars_map'}}"
+  Auto-saved to:   ~/mars_map_auto.yaml  +  ~/mars_map_auto.pgm  (every 10 s)
+
+  ── Timing reference (both features) ────────────────────────────────────────
+     0 s  Gazebo server + bridge + RSP
+     3 s  Robot spawns
+    10 s  slam_toolbox configure + activate
+    15 s  auto_map_saver starts
+    20 s  Bug-2 navigator starts (Feature 2 only)
+
+  ── Diagnostics ─────────────────────────────────────────────────────────────
+  ros2 lifecycle get /slam_toolbox      # should show "active" after ~12 s
+  ros2 topic hz /scan                   # should be ~10 Hz
+  ros2 topic hz /odom                   # should be ~30 Hz
+  ros2 topic echo /cmd_vel              # watch Bug-2 velocity output
+  ros2 param list /bug2_navigator       # list all tunable Bug-2 parameters
+
+
+============================================================
+  ROSBAG PLAYBACK — Safe in VM (avoids PointCloud2 crash)
+============================================================
+
+# Check what's in a bag before playing:
+ros2 bag info <bag_directory>
+
+# Safe playback — 2D topics only, 30% speed:
+ros2 bag play <bag_directory> \
+    --topics /scan /odom /tf /tf_static /joint_states \
+    -r 0.3
+
+# NEVER play without --topics on an unknown bag — PointCloud2 will crash the VM.

@@ -1,0 +1,43 @@
+[0.085s] Invoking command in '/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_teleop:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/src/space_rover_v2 -DCMAKE_INSTALL_PREFIX=/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2
+[0.235s] -- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[2.116s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[2.937s] -- Configuring done (2.8s)
+[2.968s] -- Generating done (0.0s)
+[2.999s] -- Build files have been written to: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2
+[3.033s] Invoked command in '/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_teleop:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/src/space_rover_v2 -DCMAKE_INSTALL_PREFIX=/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2
+[3.038s] Invoking command in '/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_teleop:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2 -- -j8 -l8
+[3.318s] Invoked command in '/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_teleop:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2 -- -j8 -l8
+[3.398s] Invoking command in '/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_teleop:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2
+[3.456s] -- Install configuration: ""
+[3.462s] -- Execute custom install script
+[3.466s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/lib/space_rover_v2/waypoint_navigator.py
+[3.466s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/lib/space_rover_v2/mars_teleop.py
+[3.467s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/lib/space_rover_v2/auto_map_saver.py
+[3.467s] -- Symlinking: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/lib/space_rover_v2/odom_to_tf.py
+[3.541s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//urdf/rover.urdf.xacro
+[3.543s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//worlds/mars_world.sdf
+[3.546s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//config/bridge.yaml
+[3.547s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//config/nav2_params.yaml
+[3.549s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//config/slam_params.yaml
+[3.555s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//launch/gazebo.launch.py
+[3.556s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//launch/navigation.launch.py
+[3.560s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//launch/slam.launch.py
+[3.560s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//maps/README.md
+[3.560s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//rviz/nav2.rviz
+[3.560s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2//rviz/slam.rviz
+[3.560s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/ament_index/resource_index/package_run_dependencies/space_rover_v2
+[3.565s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/ament_index/resource_index/parent_prefix_path/space_rover_v2
+[3.566s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/environment/ament_prefix_path.sh
+[3.567s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/environment/ament_prefix_path.dsv
+[3.567s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/environment/path.sh
+[3.568s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/environment/path.dsv
+[3.568s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/local_setup.bash
+[3.569s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/local_setup.sh
+[3.572s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/local_setup.zsh
+[3.573s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/local_setup.dsv
+[3.573s] -- Symlinking: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/package.dsv
+[3.623s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/ament_index/resource_index/packages/space_rover_v2
+[3.624s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/cmake/space_rover_v2Config.cmake
+[3.624s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/cmake/space_rover_v2Config-version.cmake
+[3.633s] -- Up-to-date symlink: /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/install/space_rover_v2/share/space_rover_v2/package.xml
+[3.641s] Invoked command in '/home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_teleop:/home/pes2ug23cs010/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pes2ug23cs010/Downloads/MAR Project/robot-v2/ros2_ws/build/space_rover_v2

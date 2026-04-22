@@ -1,0 +1,4 @@
+source;share/space_rover_v2/local_setup.bash
+source;share/space_rover_v2/local_setup.dsv
+source;share/space_rover_v2/local_setup.sh
+source;share/space_rover_v2/local_setup.zsh
